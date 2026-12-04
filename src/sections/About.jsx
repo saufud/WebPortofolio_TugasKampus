@@ -250,7 +250,7 @@ export default function About() {
                 <span className="font-semibold text-[#0F172A] dark:text-white">
                   Universitas Pamulang PSDKU Serang
                 </span>{' '}
-                (IPK <span className="font-semibold text-[#0F172A] dark:text-white">3.79 / 4.00</span>)
+                (IPK <span className="font-semibold text-[#0F172A] dark:text-white">3.** / 4.00</span>)
                 yang berfokus pada{' '}
                 <span className="font-semibold text-[#0F172A] dark:text-white">
                   Full Stack Web Development
