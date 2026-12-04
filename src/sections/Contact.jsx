@@ -288,7 +288,7 @@ export default function Contact() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="Nama lengkap Anda"
+                    placeholder="Nama lengkap"
                     className="mt-2 w-full rounded-xl border border-blue-200/70 bg-blue-50/40 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15 dark:border-slate-800 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950/80 dark:focus:ring-sky-400/15 transition-colors"
                   />
                 </div>
@@ -306,7 +306,7 @@ export default function Contact() {
                     type="text"
                     value={formData.sender}
                     onChange={handleChange}
-                    placeholder="email@instansi.com / Perusahaan"
+                    placeholder="example@gmail.com"
                     className="mt-2 w-full rounded-xl border border-blue-200/70 bg-blue-50/40 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15 dark:border-slate-800 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950/80 dark:focus:ring-sky-400/15 transition-colors"
                   />
                 </div>
@@ -325,7 +325,7 @@ export default function Contact() {
                   type="text"
                   value={formData.subject}
                   onChange={handleChange}
-                  placeholder="Internship Opportunity / Project Collaboration"
+                  placeholder="Subjek"
                   className="mt-2 w-full rounded-xl border border-blue-200/70 bg-blue-50/40 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15 dark:border-slate-800 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950/80 dark:focus:ring-sky-400/15 transition-colors"
                 />
               </div>
@@ -344,7 +344,7 @@ export default function Contact() {
                   required
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tuliskan detail peluang magang, kolaborasi proyek, atau pesan Anda..."
+                  placeholder="Masukkan pesan"
                   className="mt-2 w-full resize-y rounded-xl border border-blue-200/70 bg-blue-50/40 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15 dark:border-slate-800 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950/80 dark:focus:ring-sky-400/15 transition-colors"
                 />
               </div>
@@ -367,11 +367,7 @@ export default function Contact() {
                 </p>
               )}
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Pesan akan diformat otomatis ke WhatsApp.
-                </p>
-
+              <div className="mt-6 flex justify-end">
                 <button
                   type="submit"
                   className="inline-flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
