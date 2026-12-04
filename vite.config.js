@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  base: '/WebPortofolio_TugasKampus/',
   plugins: [react(), tailwindcss()],
   build: {
     // Three.js vendor bundle is ~565 kB minified (~141 kB gzipped) as an atomic WebGL engine
