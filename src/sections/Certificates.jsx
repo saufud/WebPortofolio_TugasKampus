@@ -185,6 +185,8 @@ export default function Certificates() {
               <img
                 src={previewCert.image}
                 alt={previewCert.title}
+                loading="lazy"
+                decoding="async"
                 className="max-h-[85vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl ring-1 ring-white/15"
               />
 

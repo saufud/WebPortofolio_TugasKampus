@@ -1,14 +1,20 @@
+import { Suspense, lazy } from 'react'
 import { MotionConfig } from 'motion/react'
 import { ThemeProvider } from './context/ThemeContext'
 import CloudBackground from './components/CloudBackground'
 import Navbar from './components/Navbar'
-import Footer from './components/Footer'
 import Hero from './sections/Hero'
-import About from './sections/About'
-import Projects from './sections/Projects'
-import Experience from './sections/Experience'
-import Certificates from './sections/Certificates'
-import Contact from './sections/Contact'
+
+const About = lazy(() => import('./sections/About'))
+const Projects = lazy(() => import('./sections/Projects'))
+const Experience = lazy(() => import('./sections/Experience'))
+const Certificates = lazy(() => import('./sections/Certificates'))
+const Contact = lazy(() => import('./sections/Contact'))
+const Footer = lazy(() => import('./components/Footer'))
+
+function SectionFallback({ id, minHeight }) {
+  return <section id={id} aria-busy="true" className={`w-full ${minHeight}`} />
+}
 
 /**
  * Root application — Day/Night Grid Background, Navbar, all portfolio sections, and Footer.
@@ -22,13 +28,25 @@ export default function App() {
           <Navbar />
           <main className="relative z-10">
             <Hero />
-            <About />
-            <Projects />
-            <Experience />
-            <Certificates />
-            <Contact />
+            <Suspense fallback={<SectionFallback id="about" minHeight="min-h-[700px]" />}>
+              <About />
+            </Suspense>
+            <Suspense fallback={<SectionFallback id="projects" minHeight="min-h-[700px]" />}>
+              <Projects />
+            </Suspense>
+            <Suspense fallback={<SectionFallback id="experience" minHeight="min-h-[600px]" />}>
+              <Experience />
+            </Suspense>
+            <Suspense fallback={<SectionFallback id="certificates" minHeight="min-h-[650px]" />}>
+              <Certificates />
+            </Suspense>
+            <Suspense fallback={<SectionFallback id="contact" minHeight="min-h-[600px]" />}>
+              <Contact />
+            </Suspense>
           </main>
-          <Footer />
+          <Suspense fallback={<div className="h-44 w-full" aria-hidden="true" />}>
+            <Footer />
+          </Suspense>
         </div>
       </MotionConfig>
     </ThemeProvider>

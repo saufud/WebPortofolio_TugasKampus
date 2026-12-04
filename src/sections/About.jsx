@@ -1,3 +1,4 @@
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import {
   BadgeCheck,
@@ -29,9 +30,10 @@ import {
   SiTailwindcss,
 } from 'react-icons/si'
 import { TbApi, TbBrandOpenai, TbSeo } from 'react-icons/tb'
-import Lanyard from '../components/reactbits/Lanyard'
-import frontCardImg from '../assets/lanyard/fornt_image.png'
-import brandLogoImg from '../assets/lanyard/logoBrand.png'
+import frontCardImg from '../assets/lanyard/fornt_image.webp'
+import brandLogoImg from '../assets/lanyard/logoBrand.webp'
+
+const Lanyard = lazy(() => import('../components/reactbits/Lanyard'))
 
 const HIGHLIGHTS = [
   {
@@ -107,11 +109,46 @@ const TECH_GROUPS = [
   },
 ]
 
+function LanyardFallback() {
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-full w-full items-center justify-center"
+    >
+      <div className="h-52 w-36 rounded-2xl border border-blue-200/60 bg-white/50 animate-pulse dark:border-white/10 dark:bg-slate-800/40" />
+    </div>
+  )
+}
+
 /**
  * About Section — Interactive 3D ReactBits Lanyard (left) paired with
  * 3D Fluid Glass profile details, achievement cards, and categorized tech stack (right).
  */
 export default function About() {
+  const lanyardRef = useRef(null)
+  const [shouldLoadLanyard, setShouldLoadLanyard] = useState(
+    () => typeof IntersectionObserver === 'undefined'
+  )
+
+  useEffect(() => {
+    if (shouldLoadLanyard) return undefined
+    const target = lanyardRef.current
+    if (!target) return undefined
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadLanyard(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '400px 0px' }
+    )
+
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [shouldLoadLanyard])
+
   return (
     <section id="about" className="relative w-full overflow-x-clip">
       <div
@@ -131,7 +168,10 @@ export default function About() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5 flex flex-col items-center"
         >
-          <div className="relative isolate h-[420px] sm:h-[490px] lg:h-[560px] xl:h-[600px] w-full rounded-3xl border border-blue-200/70 hover:border-blue-400/70 dark:border-white/15 dark:hover:border-white/15 fluid-glass-card overflow-hidden">
+          <div
+            ref={lanyardRef}
+            className="relative isolate h-[420px] sm:h-[490px] lg:h-[560px] xl:h-[600px] w-full rounded-3xl border border-blue-200/70 hover:border-blue-400/70 dark:border-white/15 dark:hover:border-white/15 fluid-glass-card overflow-hidden"
+          >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-12 -right-12 -z-10 w-40 h-40 rounded-full bg-blue-400/15 blur-3xl dark:hidden"
@@ -141,27 +181,33 @@ export default function About() {
               className="pointer-events-none absolute inset-x-8 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white dark:via-white/30 to-transparent opacity-90"
             />
 
-            <Lanyard
-              frontImage={frontCardImg}
-              backImage={brandLogoImg}
-              imageFit="cover"
-              cardColor="#ffffff"
-              orientation="portrait"
-              finish="glossy"
-              cornerRadius={0.3}
-              size={0.49}
-              anchor="center"
-              strapLength={1}
-              strapColor="#111111"
-              strapWidth={0.65}
-              metal="silver"
-              gravity={1}
-              damping={0.5}
-              elasticity={0.5}
-              breeze={0.5}
-              interactive
-              intro
-            />
+            {shouldLoadLanyard ? (
+              <Suspense fallback={<LanyardFallback />}>
+                <Lanyard
+                  frontImage={frontCardImg}
+                  backImage={brandLogoImg}
+                  imageFit="cover"
+                  cardColor="#ffffff"
+                  orientation="portrait"
+                  finish="glossy"
+                  cornerRadius={0.3}
+                  size={0.49}
+                  anchor="center"
+                  strapLength={1}
+                  strapColor="#111111"
+                  strapWidth={0.65}
+                  metal="silver"
+                  gravity={1}
+                  damping={0.5}
+                  elasticity={0.5}
+                  breeze={0.5}
+                  interactive
+                  intro
+                />
+              </Suspense>
+            ) : (
+              <LanyardFallback />
+            )}
 
             <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/75 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-[#0F172A]/80 backdrop-blur-md shadow-[0_6px_18px_-6px_rgba(56,189,248,0.28)] dark:border-white/15 dark:bg-slate-900/65 dark:text-slate-200 dark:shadow-[0_6px_18px_-6px_rgba(2,6,23,0.6)] transition-colors duration-500 ease-in-out">

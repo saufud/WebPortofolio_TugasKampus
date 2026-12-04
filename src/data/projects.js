@@ -1,8 +1,8 @@
-import habitsenseImg from '../assets/proyek/habitsense.jpeg'
-import redfaceImg from '../assets/proyek/BrandredFaceWorld.jpeg'
-import portfolioImg from '../assets/proyek/portofoilioUtama.jpeg'
-import reminderKuImg from '../assets/proyek/ReminderKu.png'
-import saneduImg from '../assets/proyek/saneedu.jpeg'
+import habitsenseImg from '../assets/proyek/habitsense.webp'
+import redfaceImg from '../assets/proyek/BrandredFaceWorld.webp'
+import portfolioImg from '../assets/proyek/portofoilioUtama.webp'
+import reminderKuImg from '../assets/proyek/ReminderKu.webp'
+import saneduImg from '../assets/proyek/saneedu.webp'
 
 /**
  * Daftar proyek untuk section Projects (`src/sections/Projects.jsx`).

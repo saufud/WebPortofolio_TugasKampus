@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa6'
-import saufudPhoto from '../assets/saufud.png'
+import saufudPhoto from '../assets/saufud.webp'
 
 const SOCIAL_LINKS = [
   {
@@ -173,6 +173,9 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             src={saufudPhoto}
             alt="Saufud Alehan — Fullstack Developer"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             draggable={false}
             className="w-[270px] sm:w-[340px] md:w-[400px] lg:w-auto lg:h-[82vh] xl:h-[84vh] lg:max-h-[760px] aspect-square max-w-full h-auto object-contain object-bottom select-none drop-shadow-[0_14px_34px_rgba(15,23,42,0.1)] dark:drop-shadow-[0_18px_42px_rgba(2,6,23,0.65)]"
           />

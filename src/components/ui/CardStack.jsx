@@ -138,6 +138,8 @@ export default function CardStack({
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   draggable={false}
                   className={`h-full w-full ${
                     fitMode === 'contain' ? 'object-contain' : 'object-cover'
