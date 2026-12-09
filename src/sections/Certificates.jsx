@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Award, BadgeCheck, Calendar, Maximize2, X } from 'lucide-react'
 import CardStack from '../components/ui/CardStack'
@@ -152,56 +153,75 @@ export default function Certificates() {
         )}
       </div>
 
-      <AnimatePresence>
-        {previewCert && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={previewCert.title}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            onClick={() => setPreviewCert(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 sm:p-6 backdrop-blur-md"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 8 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex max-w-5xl flex-col items-center"
-            >
-              <button
-                type="button"
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {previewCert && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={previewCert.title}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22 }}
                 onClick={() => setPreviewCert(null)}
-                aria-label="Close certificate preview"
-                className="absolute -top-3 -right-3 sm:top-3 sm:right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-slate-950/80 text-white shadow-lg backdrop-blur-md hover:bg-blue-600 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-3 sm:p-5 md:p-8 backdrop-blur-md"
               >
-                <X size={18} strokeWidth={2.2} />
-              </button>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 8 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                  className="relative flex h-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] md:max-h-[calc(100dvh-4rem)] w-full max-w-5xl flex-col items-center justify-center gap-2.5 sm:gap-3.5"
+                >
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex w-full shrink-0 items-center justify-between gap-3 px-0.5"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-xs sm:text-sm font-semibold text-white">
+                        {previewCert.title}
+                      </p>
+                      <p className="truncate text-[11px] sm:text-xs text-slate-300">
+                        {previewCert.issuer} · {previewCert.period}
+                      </p>
+                    </div>
 
-              <img
-                src={previewCert.image}
-                alt={previewCert.title}
-                loading="lazy"
-                decoding="async"
-                className="max-h-[85vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl ring-1 ring-white/15"
-              />
+                    <button
+                      type="button"
+                      onClick={() => setPreviewCert(null)}
+                      aria-label="Close certificate preview"
+                      className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-lg backdrop-blur-md hover:border-blue-500 hover:bg-blue-600 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      <X size={18} strokeWidth={2.2} />
+                    </button>
+                  </div>
 
-              <div className="mt-3 text-center">
-                <p className="text-sm sm:text-base font-semibold text-white">
-                  {previewCert.title}
-                </p>
-                <p className="mt-0.5 text-xs sm:text-sm text-slate-300">
-                  {previewCert.issuer} · {previewCert.period}
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
+                  <div className="flex min-h-0 flex-1 w-full items-center justify-center overflow-hidden">
+                    <img
+                      src={previewCert.image}
+                      alt={previewCert.title}
+                      decoding="async"
+                      onClick={(e) => e.stopPropagation()}
+                      className="max-h-full max-w-full h-auto w-auto rounded-xl sm:rounded-2xl object-contain shadow-2xl ring-1 ring-white/15 select-none"
+                    />
+                  </div>
+
+                  {previewCert.credentialId && (
+                    <p
+                      onClick={(e) => e.stopPropagation()}
+                      className="shrink-0 text-center font-mono text-[11px] sm:text-xs text-slate-300"
+                    >
+                      Credential ID: {previewCert.credentialId}
+                    </p>
+                  )}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </section>
   )
 }

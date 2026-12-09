@@ -1,7 +1,9 @@
 import { motion } from 'motion/react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa6'
 import saufudPhoto from '../assets/saufud.webp'
+
+const LINKEDIN_URL = 'https://www.linkedin.com/in/saufud-alehan-1b227a318/'
 
 const SOCIAL_LINKS = [
   {
@@ -12,7 +14,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/saufud-alehan-1b227a318/',
+    href: LINKEDIN_URL,
     icon: FaLinkedinIn,
     external: true,
   },
@@ -96,14 +98,35 @@ export default function Hero() {
               <span className="block font-extrabold">SAUFUD</span>
             </h1>
 
-            <a
-              href="#about"
-              onClick={handleDiscussClick}
-              className="mt-4 sm:mt-5 inline-flex items-center gap-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-            >
-              <span>Let&apos;s Discuss</span>
-              <ArrowRight size={16} strokeWidth={2.2} />
-            </a>
+            <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
+              <a
+                href="#about"
+                onClick={handleDiscussClick}
+                className="inline-flex items-center gap-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                <span>Let&apos;s Discuss</span>
+                <ArrowRight size={16} strokeWidth={2.2} />
+              </a>
+
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Connect professionally with Saufud Alehan on LinkedIn"
+                className="group inline-flex items-center gap-2 rounded-full border border-blue-200/90 bg-white/85 hover:bg-blue-50 hover:border-blue-300 text-slate-900 dark:border-white/15 dark:bg-slate-900/75 dark:hover:bg-slate-800/90 dark:hover:border-sky-400/40 dark:text-slate-100 backdrop-blur-md px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                <FaLinkedinIn
+                  className="h-3.5 w-3.5 text-[#0A66C2] dark:text-sky-400 transition-transform duration-200 group-hover:scale-110"
+                  aria-hidden="true"
+                />
+                <span>Connect on LinkedIn</span>
+                <ArrowUpRight
+                  size={15}
+                  strokeWidth={2.2}
+                  className="text-slate-500 dark:text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600 dark:group-hover:text-sky-400"
+                />
+              </a>
+            </div>
           </motion.div>
 
           <motion.p

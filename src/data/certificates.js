@@ -1,4 +1,5 @@
 import bnspJuniorWebImg from '../assets/certificate/sertifikasi-junior-web.webp'
+import pbiEvermosBackendImg from '../assets/certificate/pbi-evermos-backend.webp'
 import codingCampGradImg from '../assets/certificate/sertifikat_penyelesaian.webp'
 import googleAiImg from '../assets/certificate/googleAI.webp'
 import bdtEkrafImg from '../assets/certificate/BDT_kelulusan.webp'
@@ -20,6 +21,16 @@ export const CERTIFICATES = [
     description:
       'Sertifikasi kompetensi nasional pada bidang Pemrograman dan Pengembangan Perangkat Lunak melalui Program Pemberdayaan Sertifikasi Komdigi.',
     image: bnspJuniorWebImg,
+  },
+  {
+    id: 'pbi-evermos-backend',
+    title: 'Evermos Backend Developer — Project-Based Internship',
+    issuer: 'Evermos x Rakamin Academy (Digitalent)',
+    period: 'Nov 2026 – Des 2026',
+    credentialId: '351338IAPSGIE7122026',
+    description:
+      'Sertifikat kelulusan Project-Based Internship Backend Developer di Evermos (9 Nov – 7 Des 2026) dengan skor rata-rata 80,29 (predikat Excellent), mencakup Deployment, GitLab, dan Backend Developer Fundamentals.',
+    image: pbiEvermosBackendImg,
   },
   {
     id: 'coding-camp-2026',

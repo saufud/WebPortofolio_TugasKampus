@@ -22,12 +22,15 @@ import {
   SiHtml5,
   SiJavascript,
   SiJsonwebtokens,
+  SiNextdotjs,
   SiNodedotjs,
   SiPostgresql,
   SiRailway,
   SiReact,
   SiSupabase,
   SiTailwindcss,
+  SiVercel,
+  SiVite,
 } from 'react-icons/si'
 import { TbApi, TbBrandOpenai, TbSeo } from 'react-icons/tb'
 import frontCardImg from '../assets/lanyard/fornt_image.webp'
@@ -73,6 +76,8 @@ const TECH_GROUPS = [
     icon: Layers,
     items: [
       { name: 'React.js', icon: SiReact, color: 'text-[#0EA5E9] dark:text-[#38BDF8]' },
+      { name: 'Next.js', icon: SiNextdotjs, color: 'text-[#0F172A] dark:text-white' },
+      { name: 'Vite', icon: SiVite, color: 'text-[#646CFF] dark:text-[#818CF8]' },
       { name: 'JavaScript (ES6+)', icon: SiJavascript, color: 'text-[#EAB308] dark:text-[#FACC15]' },
       { name: 'Tailwind CSS', icon: SiTailwindcss, color: 'text-[#06B6D4] dark:text-[#38BDF8]' },
       { name: 'HTML5', icon: SiHtml5, color: 'text-[#EA580C] dark:text-[#FB923C]' },
@@ -100,6 +105,7 @@ const TECH_GROUPS = [
     items: [
       { name: 'Git', icon: SiGit, color: 'text-[#EA580C] dark:text-[#FB923C]' },
       { name: 'GitHub', icon: SiGithub, color: 'text-[#0F172A] dark:text-white' },
+      { name: 'Vercel', icon: SiVercel, color: 'text-[#0F172A] dark:text-white' },
       { name: 'Railway', icon: SiRailway, color: 'text-[#0F172A] dark:text-white' },
       { name: 'SEO', icon: TbSeo, color: 'text-[#4F46E5] dark:text-[#818CF8]' },
       { name: 'Claude Code', icon: SiClaude, color: 'text-[#D97706] dark:text-[#FB923C]' },

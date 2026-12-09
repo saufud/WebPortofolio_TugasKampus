@@ -1,20 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useTheme } from '../context/themeContext'
 
 const NAV_ITEMS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Certificates', href: '#certificates' },
-  { label: 'Contact', href: '#contact' },
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'certificates', label: 'Certificates', href: '#certificates' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ]
 
 /**
  * Minimalist full-width sticky/fixed Navbar following the clean editorial reference,
- * with Theme Toggle (Sun/Moon) and Royal Blue CTA pill.
+ * with Theme Toggle (Sun/Moon), scroll-synced active indicator, and Royal Blue CTA pill.
  */
 export default function Navbar() {
   const [activeNav, setActiveNav] = useState('Home')
@@ -22,18 +22,149 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { isDark, toggleTheme } = useTheme()
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 16)
+  const headerRef = useRef(null)
+  const scrollLockRef = useRef(null)
+  const lockTimerRef = useRef(null)
+
+  const clearScrollLock = useCallback(() => {
+    scrollLockRef.current = null
+    if (lockTimerRef.current) {
+      window.clearTimeout(lockTimerRef.current)
+      lockTimerRef.current = null
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  const syncWithScroll = useCallback(() => {
+    const scrollY = window.scrollY
+    setScrolled(scrollY > 16)
+
+    const lock = scrollLockRef.current
+    if (lock) {
+      const targetEl = document.getElementById(lock.targetId)
+      const reachedTop = lock.targetId === 'home' && scrollY <= 8
+      const reachedTarget =
+        targetEl && Math.abs(targetEl.getBoundingClientRect().top) <= 16
+      const reachedBottom =
+        window.innerHeight + scrollY >=
+        document.documentElement.scrollHeight - 24
+
+      if (
+        reachedTop ||
+        reachedTarget ||
+        (lock.targetId === 'contact' && reachedBottom) ||
+        performance.now() >= lock.until
+      ) {
+        clearScrollLock()
+      } else {
+        return
+      }
+    }
+
+    if (scrollY <= 24) {
+      setActiveNav(NAV_ITEMS[0].label)
+      return
+    }
+
+    const docEl = document.documentElement
+    if (window.innerHeight + scrollY >= docEl.scrollHeight - 24) {
+      setActiveNav(NAV_ITEMS[NAV_ITEMS.length - 1].label)
+      return
+    }
+
+    const navHeight = headerRef.current?.offsetHeight ?? 80
+    const triggerLine = Math.min(
+      Math.max(navHeight + 80, window.innerHeight * 0.32),
+      320,
+    )
+
+    let current = NAV_ITEMS[0].label
+    for (const item of NAV_ITEMS) {
+      const section = document.getElementById(item.id)
+      if (!section) continue
+      if (section.getBoundingClientRect().top <= triggerLine) {
+        current = item.label
+      }
+    }
+
+    setActiveNav(current)
+  }, [clearScrollLock])
+
+  useEffect(() => {
+    let rafId = null
+
+    const scheduleSync = () => {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null
+        syncWithScroll()
+      })
+    }
+
+    const handleManualInterrupt = () => {
+      if (scrollLockRef.current) {
+        clearScrollLock()
+        scheduleSync()
+      }
+    }
+
+    const handleScrollEnd = () => {
+      if (scrollLockRef.current) {
+        clearScrollLock()
+      }
+      scheduleSync()
+    }
+
+    scheduleSync()
+    window.addEventListener('scroll', scheduleSync, { passive: true })
+    window.addEventListener('resize', scheduleSync, { passive: true })
+    window.addEventListener('hashchange', scheduleSync)
+    window.addEventListener('scrollend', handleScrollEnd)
+    window.addEventListener('wheel', handleManualInterrupt, { passive: true })
+    window.addEventListener('touchstart', handleManualInterrupt, {
+      passive: true,
+    })
+
+    const mainEl = document.querySelector('main')
+    let resizeObserver = null
+    if (mainEl && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(scheduleSync)
+      resizeObserver.observe(mainEl)
+    }
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId)
+      }
+      clearScrollLock()
+      window.removeEventListener('scroll', scheduleSync)
+      window.removeEventListener('resize', scheduleSync)
+      window.removeEventListener('hashchange', scheduleSync)
+      window.removeEventListener('scrollend', handleScrollEnd)
+      window.removeEventListener('wheel', handleManualInterrupt)
+      window.removeEventListener('touchstart', handleManualInterrupt)
+      if (resizeObserver) {
+        resizeObserver.disconnect()
+      }
+    }
+  }, [syncWithScroll, clearScrollLock])
+
+  const lockNavDuringSmoothScroll = (item) => {
+    clearScrollLock()
+    scrollLockRef.current = {
+      label: item.label,
+      targetId: item.id,
+      until: performance.now() + 950,
+    }
+    lockTimerRef.current = window.setTimeout(() => {
+      clearScrollLock()
+      syncWithScroll()
+    }, 980)
+  }
 
   const handleNavClick = (event, item) => {
     setActiveNav(item.label)
     setMobileOpen(false)
+    lockNavDuringSmoothScroll(item)
 
     if (item.href === '#home') {
       event.preventDefault()
@@ -51,8 +182,11 @@ export default function Navbar() {
   }
 
   const handleCtaClick = (event) => {
-    setActiveNav('Contact')
+    const contactItem = NAV_ITEMS[NAV_ITEMS.length - 1]
+    setActiveNav(contactItem.label)
     setMobileOpen(false)
+    lockNavDuringSmoothScroll(contactItem)
+
     const target = document.querySelector('#contact')
     if (target) {
       event.preventDefault()
@@ -64,6 +198,7 @@ export default function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/60 dark:border-white/10 shadow-[0_4px_24px_-8px_rgba(15,23,42,0.08)]'
@@ -89,6 +224,7 @@ export default function Navbar() {
               <a
                 key={item.label}
                 href={item.href}
+                aria-current={isActive ? 'location' : undefined}
                 onClick={(e) => handleNavClick(e, item)}
                 className={`relative rounded-md px-1 py-1 text-[13px] lg:text-sm font-medium whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
                   isActive
@@ -182,6 +318,7 @@ export default function Navbar() {
                   <a
                     key={item.label}
                     href={item.href}
+                    aria-current={isActive ? 'location' : undefined}
                     onClick={(e) => handleNavClick(e, item)}
                     className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       isActive

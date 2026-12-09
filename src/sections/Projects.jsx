@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { CheckCircle2, ExternalLink, FolderGit2, Tag } from 'lucide-react'
+import { CheckCircle2, ExternalLink, FolderGit2, GraduationCap, Tag, Users } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 import CardStack from '../components/ui/CardStack'
 import { PROJECTS } from '../data/projects'
@@ -113,8 +113,9 @@ export default function Projects() {
         </motion.div>
 
         {activeProject && (
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 order-2 lg:order-1">
+          <div className="mt-12 space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-5 order-2 lg:order-1">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeProject.id}
@@ -245,6 +246,89 @@ export default function Projects() {
                 imageFit="cover"
               />
             </motion.div>
+            </div>
+
+            <AnimatePresence mode="wait">
+              {activeProject.teamMembers?.length > 0 && (
+                <motion.div
+                  key={`${activeProject.id}-team`}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative isolate overflow-hidden rounded-3xl border border-blue-200/70 bg-gradient-to-br from-white/90 via-blue-50/45 to-sky-100/35 p-5 sm:p-6 shadow-[0_8px_30px_rgba(37,99,235,0.06)] backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/65 dark:bg-none dark:shadow-[0_16px_42px_-14px_rgba(2,6,23,0.75)] transition-colors duration-500 ease-in-out"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-14 -right-12 -z-10 h-36 w-52 rounded-full bg-blue-400/15 blur-3xl dark:hidden"
+                  />
+
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-blue-200/80 bg-blue-50 text-blue-600 dark:border-sky-400/25 dark:bg-blue-500/15 dark:text-sky-400">
+                        <Users size={15} strokeWidth={2.2} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h4 className="text-sm sm:text-[15px] font-bold tracking-tight text-slate-950 dark:text-white">
+                          Team Collaborators
+                        </h4>
+                        <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+                          Tim kolaborasi proyek {activeProject.title.split('—')[0].trim()}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-white/85 px-3 py-1 text-[11px] font-bold tracking-wide text-blue-700 dark:border-sky-400/25 dark:bg-slate-800/80 dark:text-sky-300">
+                      <span>{activeProject.teamMembers.length} Members</span>
+                    </span>
+                  </div>
+
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {activeProject.teamMembers.map((member) => (
+                      <div
+                        key={`${activeProject.id}-${member.name}`}
+                        className={`flex flex-col justify-between rounded-2xl border px-4 py-3.5 transition-all duration-200 ${
+                          member.isSelf
+                            ? 'border-blue-300/85 bg-blue-50/75 dark:border-sky-400/35 dark:bg-blue-500/10'
+                            : 'border-slate-200/80 bg-white/80 hover:border-blue-300/75 dark:border-slate-800/90 dark:bg-slate-950/50 dark:hover:border-slate-700'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex min-w-0 items-center gap-1.5">
+                            <p className="truncate text-[13.5px] font-bold tracking-tight text-slate-900 dark:text-white">
+                              {member.name}
+                            </p>
+                            {member.isSelf && (
+                              <span className="shrink-0 rounded-full bg-blue-600/12 px-1.5 py-0.5 text-[10px] font-bold leading-none text-blue-700 dark:bg-sky-400/15 dark:text-sky-300">
+                                Me
+                              </span>
+                            )}
+                          </div>
+
+                          <span className="shrink-0 rounded-full border border-blue-200/80 bg-blue-50/90 px-2.5 py-0.5 text-[10.5px] font-bold tracking-wide text-blue-700 dark:border-sky-400/25 dark:bg-sky-400/10 dark:text-sky-300">
+                            {member.major}
+                          </span>
+                        </div>
+
+                        <div className="mt-2 flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+                          <GraduationCap
+                            size={13}
+                            className="shrink-0 text-blue-500/80 dark:text-sky-400/80"
+                            aria-hidden="true"
+                          />
+                          <span
+                            className="truncate"
+                            title={`${member.major} — ${member.university}`}
+                          >
+                            {member.university}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )}
       </div>
